@@ -49,6 +49,7 @@ static void showLoadedScenarioInfo(int N, int M, Pos start, const Pos exits[MAX_
 
 // Тестирую репозиторий
 // Четвертое изменение
+//Пятое изменение
 
 int main() {
     SetConsoleCP(65001);
