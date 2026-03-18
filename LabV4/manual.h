@@ -1,4 +1,5 @@
 #pragma once
+
 #include "types.h"
 
 void runManualMode(
@@ -8,3 +9,4 @@ void runManualMode(
     const Pos exits[MAX_EXITS],
     int exitCount
 );
+

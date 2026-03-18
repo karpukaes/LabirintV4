@@ -1,7 +1,8 @@
 #pragma once
+
 #include "types.h"
 
-SearchStats runAutoModeBFS(
+SearchStats runBFS(
     int N, int M,
     const int field[MAX_N][MAX_M],
     Pos start,
@@ -9,3 +10,4 @@ SearchStats runAutoModeBFS(
     int exitCount,
     const AnimationSettings& anim
 );
+

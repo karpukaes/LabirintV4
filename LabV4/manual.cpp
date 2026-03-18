@@ -1,7 +1,8 @@
 ﻿#include "manual.h"
 #include "console_ui.h"
 #include "grid.h"
-#include <conio.h>
+
+#include <iostream>
 
 void runManualMode(
     int N, int M,
@@ -10,40 +11,34 @@ void runManualMode(
     const Pos exits[MAX_EXITS],
     int exitCount
 ) {
-    bool visited[MAX_N][MAX_M];
-    bool pathMask[MAX_N][MAX_M];
-    clearBoolMask(visited);
-    clearBoolMask(pathMask);
-
+    bool visited[MAX_N][MAX_M]{};
+    bool pathMask[MAX_N][MAX_M]{};
     Pos robot = start;
-    Direction dir = DIR_RIGHT;
-    const char* status = "Управление: W A S D, выход: Q";
+    Direction dir = Direction::Right;
 
     while (true) {
-        visited[robot.y][robot.x] = true;
-        renderGrid(N, M, field, start, exits, exitCount, robot, dir, visited, pathMask, status);
+        clearScreen();
+        renderGrid(N, M, field, start, exits, exitCount, robot, dir, visited, pathMask,
+            "Ручной режим: W A S D - движение, Q - выход");
 
         if (isExit(exits, exitCount, robot)) {
-            renderGrid(N, M, field, start, exits, exitCount, robot, dir, visited, pathMask, "Выход достигнут!");
-            system("pause");
-            return;
+            std::cout << "\nРобот достиг выхода!\n";
+            break;
         }
 
-        int ch = _getch();
-        if (ch == 'q' || ch == 'Q') return;
+        char c;
+        std::cin >> c;
+        int nx = robot.x;
+        int ny = robot.y;
+        if (c == 'q' || c == 'Q') break;
+        if (c == 'w' || c == 'W') { ny--; dir = Direction::Up; }
+        if (c == 's' || c == 'S') { ny++; dir = Direction::Down; }
+        if (c == 'a' || c == 'A') { nx--; dir = Direction::Left; }
+        if (c == 'd' || c == 'D') { nx++; dir = Direction::Right; }
 
-        Pos next = robot;
-        if (ch == 'w' || ch == 'W') { next.y--; dir = DIR_UP; }
-        if (ch == 'd' || ch == 'D') { next.x++; dir = DIR_RIGHT; }
-        if (ch == 's' || ch == 'S') { next.y++; dir = DIR_DOWN; }
-        if (ch == 'a' || ch == 'A') { next.x--; dir = DIR_LEFT; }
-
-        if (canMoveTo(N, M, field, next.x, next.y)) {
-            robot = next;
-            status = "Ход выполнен.";
-        }
-        else {
-            status = "Нельзя пройти: стена или граница поля.";
+        if (nx >= 0 && ny >= 0 && nx < M && ny < N && field[ny][nx] != 1) {
+            robot = { nx, ny };
+            visited[robot.y][robot.x] = true;
         }
     }
 }
